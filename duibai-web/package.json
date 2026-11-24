@@ -20,7 +20,8 @@
     "agent:selftest": "node scripts/agent-tools-selftest.mjs",
     "exp5:probe": "node scripts/exp5-probe.mjs",
     "exp5:calibrate": "node scripts/exp5-calibrate.mjs",
-    "exp5:compare": "node scripts/exp5-compare.mjs"
+    "exp5:compare": "node scripts/exp5-compare.mjs",
+    "exp7:eval": "node scripts/exp7-eval.mjs"
   },
   "dependencies": {
     "next": "^15.5.4",

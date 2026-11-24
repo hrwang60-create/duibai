@@ -35,6 +35,7 @@ export default function ResultPage() {
   const scriptId = String(rp?.id ?? '')
   // 用 window.location 取查询参数：比 useSearchParams 少一层 Suspense 约束
   const [ttsDown, setTtsDown] = useState(false)
+  const [scriptStatus, setScriptStatus] = useState('')
   useEffect(() => {
     setTtsDown(new URLSearchParams(window.location.search).get('tts') === 'down')
   }, [])
@@ -67,6 +68,8 @@ export default function ResultPage() {
       setArticle(j.data.article)
       setSegments(j.data.segments)
       setVoices(j.data.voices || {})
+      setScriptStatus(j.data.script?.status || '')
+      setScriptStatus(j.data.script?.status || '')
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : '读取失败')
     } finally {
@@ -179,7 +182,7 @@ export default function ResultPage() {
       </div>
 
       <div className="wrap">
-        {ttsDown && (
+        {(ttsDown || scriptStatus === 'text_only') && (
           <div className="hint warn" style={{ marginBottom: 12 }} id="tts-down-banner">
             语音合成未接入，音频没有生成 —— 下面的文字稿是完整的，你仍然可以逐句回看与核对原文。
           </div>

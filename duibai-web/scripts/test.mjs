@@ -313,6 +313,14 @@ let scriptId = 0
 
 /* --- T13 人工确认点：仍有未确认项时拒绝合成（AC4） --- */
 {
+  // 接入真实模型后，生成结果不一定自带可疑项；这里显式造一条，
+  // 让 T13 验证的是"有未确认项就拒绝合成"这条规则，而不是模型恰好输出了什么。
+  const d0 = await req('GET', `/api/scripts/${scriptId}`)
+  const pendingNow = (d0.json?.data?.lines ?? []).filter((l) => !l.confirmed && l.flag)
+  if (!pendingNow.length) {
+    const first = (d0.json?.data?.lines ?? [])[0]
+    await req('PATCH', `/api/lines/${first.id}`, { text: '这句里放了原文没有的数字 98765。' })
+  }
   const r = await req('POST', `/api/scripts/${scriptId}/audio`)
   const ids = r.json?.pending_line_ids
   record(

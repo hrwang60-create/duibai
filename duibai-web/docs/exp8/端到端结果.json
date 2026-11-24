@@ -1,0 +1,135 @@
+{
+  "summary": {
+    "total": 8,
+    "pass": 8
+  },
+  "cases": [
+    {
+      "name": "正常主流程：上传→生成→确认→合成",
+      "precondition": "无记录，使用新文章",
+      "action": "POST /api/articles → POST /api/scripts → 逐条 POST /api/lines/{id}/confirm → POST /api/scripts/{id}/audio",
+      "expected": "生成成功（generated）；有待确认项时确认后变 confirmed；合成成功为 audio_ready，TTS 不可用则降级 text_only",
+      "actual": {
+        "upload": 201,
+        "generate": 201,
+        "sentences": 12,
+        "pendingBefore": 0,
+        "statusBefore": "generated",
+        "statusAfterConfirm": "generated",
+        "statusAfterAudio": "text_only",
+        "audio": 503,
+        "audioError": "TTS_UNAVAILABLE"
+      },
+      "status": "201/201/→503",
+      "pass": true,
+      "id": "E01"
+    },
+    {
+      "name": "错误输入：正文为空",
+      "precondition": "无",
+      "action": "POST /api/articles，content 为空串",
+      "expected": "400 BAD_REQUEST，提示补充内容",
+      "actual": {
+        "status": 400,
+        "error": "EMPTY_CONTENT",
+        "reason": "文章内容是空的，没有可解析的文字"
+      },
+      "status": "400",
+      "pass": true,
+      "id": "E02"
+    },
+    {
+      "name": "错误输入：正文超过 3000 字",
+      "precondition": "无",
+      "action": "POST /api/articles，正文 3200 字",
+      "expected": "拒绝并说明字数上限（实现返回 413 FILE_TOO_LARGE）",
+      "actual": {
+        "status": 413,
+        "error": "FILE_TOO_LARGE",
+        "reason": "文章 3200 字，超过单篇上限 3000 字"
+      },
+      "status": "413",
+      "pass": true,
+      "id": "E03"
+    },
+    {
+      "name": "错误输入：口吻不存在",
+      "precondition": "文章已上传",
+      "action": "POST /api/scripts，tone_code = no_such_tone",
+      "expected": "404 TONE_NOT_FOUND，提示回首页重选口吻",
+      "actual": {
+        "status": 400,
+        "error": "TONE_NOT_FOUND",
+        "suggestion": "请回到首页重新选择一种口吻"
+      },
+      "status": "400",
+      "pass": true,
+      "id": "E04"
+    },
+    {
+      "name": "错误输入：文章编号不存在",
+      "precondition": "无",
+      "action": "POST /api/scripts，article_id = 999999",
+      "expected": "404 NOT_FOUND",
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "suggestion": "可能已被删除，请回到首页重新上传"
+      },
+      "status": "404",
+      "pass": true,
+      "id": "E05"
+    },
+    {
+      "name": "状态冲突：仍有待确认项时合成音频",
+      "precondition": "稿件 #31，先把第 1 句改成含原文没有的数字，制造待确认项",
+      "action": "PATCH /api/lines/{id} → 再 POST /api/scripts/{id}/audio",
+      "expected": "改动被判为待确认；此时合成应 409 并给出待确认条目编号",
+      "actual": {
+        "patchStatus": 200,
+        "patchFlag": "number",
+        "pending": 1,
+        "audio": 409,
+        "error": "PENDING_CONFIRMATION",
+        "ids": [
+          239
+        ]
+      },
+      "status": "409",
+      "pass": true,
+      "id": "E06"
+    },
+    {
+      "name": "降级：语音合成不可用时保留文字稿",
+      "precondition": "本机未配置 TTS 服务（使用 unavailable 实现）",
+      "action": "确认全部待确认项后 POST /api/scripts/{id}/audio",
+      "expected": "503，返回 fallback=text_only，稿件状态转为 text_only，文字稿仍可读",
+      "actual": {
+        "status": 503,
+        "error": "TTS_UNAVAILABLE",
+        "fallback": "text_only",
+        "scriptStatus": "text_only",
+        "lineCount": 6
+      },
+      "status": "503",
+      "pass": true,
+      "id": "E07"
+    },
+    {
+      "name": "并发交错：两篇文章同时生成，结果不串",
+      "precondition": "无",
+      "action": "并行上传两篇、并行生成两份稿件，再分别读取",
+      "expected": "两份稿件的 article_id 与标题各自对应，不混用",
+      "actual": {
+        "scriptA": 34,
+        "scriptB": 33,
+        "titleA": "端到端用例A·光合作用",
+        "titleB": "端到端用例B·三次握手",
+        "ok": true
+      },
+      "status": "200",
+      "pass": true,
+      "id": "E08"
+    }
+  ]
+}

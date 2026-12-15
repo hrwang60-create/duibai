@@ -100,7 +100,11 @@ export function unsuitableRatio(content: string): number {
     const t = l.trim()
     const isTable = /^\|.*\|$/.test(t) || /^[-+]{3,}/.test(t) || t.split('|').length >= 3
     const isFormula = /[=≈∑∫√]/.test(t) || /\\[a-zA-Z]+\{/.test(t) || /^[A-Za-z]\s*=\s*/.test(t)
-    if (isTable || isFormula) bad++
+    // 实验9 迭代2：代码与结构化数据同样读不出信息
+    const isCode = /^\s*(?:function|const|let|var|import|export|class|def|return|if|for|while)\b/.test(t)
+      || /[{};]\s*$/.test(t)
+      || (/^\s*["'{}\[\]]/.test(t) && /[:{}]/.test(t))
+    if (isTable || isFormula || isCode) bad++
   }
   return bad / lines.length
 }

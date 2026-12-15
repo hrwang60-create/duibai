@@ -89,7 +89,7 @@ export async function generateScript(input: {
   if (ratio > UNSUITABLE_THRESHOLD) {
     throw new AppError(
       'NOT_SUITABLE_FOR_AUDIO',
-      `表格与公式占比 ${(ratio * 100).toFixed(0)}%，读出来听不出信息`,
+      `表格、公式或代码占比 ${(ratio * 100).toFixed(0)}%，读出来听不出信息`,
       '请改用文字摘要形式，或换一篇以叙述性文字为主的文章',
       { unsuitable_ratio: Number(ratio.toFixed(2)) }
     )

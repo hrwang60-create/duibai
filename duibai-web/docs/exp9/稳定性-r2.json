@@ -1,0 +1,102 @@
+{
+  "version": "r2",
+  "commit": "76919e5",
+  "cases": [
+    "S01",
+    "S06",
+    "S12"
+  ],
+  "runs": 3,
+  "rows": [
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 1,
+      "pass": true,
+      "http": 201,
+      "lines": 12,
+      "ms": 1190,
+      "error": null
+    },
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 2,
+      "pass": true,
+      "http": 201,
+      "lines": 18,
+      "ms": 1326,
+      "error": null
+    },
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 3,
+      "pass": true,
+      "http": 201,
+      "lines": 22,
+      "ms": 1505,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 1,
+      "pass": true,
+      "http": 201,
+      "lines": 18,
+      "ms": 1449,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 2,
+      "pass": true,
+      "http": 201,
+      "lines": 17,
+      "ms": 1520,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 3,
+      "pass": true,
+      "http": 201,
+      "lines": 14,
+      "ms": 1567,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 1,
+      "pass": true,
+      "http": 422,
+      "lines": 0,
+      "ms": 11,
+      "error": "NOT_SUITABLE_FOR_AUDIO"
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 2,
+      "pass": true,
+      "http": 422,
+      "lines": 0,
+      "ms": 38,
+      "error": "NOT_SUITABLE_FOR_AUDIO"
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 3,
+      "pass": true,
+      "http": 422,
+      "lines": 0,
+      "ms": 27,
+      "error": "NOT_SUITABLE_FOR_AUDIO"
+    }
+  ]
+}

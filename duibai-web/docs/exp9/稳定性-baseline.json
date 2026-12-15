@@ -1,0 +1,102 @@
+{
+  "version": "baseline",
+  "commit": "be193a7",
+  "cases": [
+    "S01",
+    "S06",
+    "S12"
+  ],
+  "runs": 3,
+  "rows": [
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 1,
+      "pass": true,
+      "http": 201,
+      "lines": 14,
+      "ms": 1292,
+      "error": null
+    },
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 2,
+      "pass": true,
+      "http": 201,
+      "lines": 18,
+      "ms": 1163,
+      "error": null
+    },
+    {
+      "id": "S01",
+      "类别": "正常",
+      "run": 3,
+      "pass": true,
+      "http": 201,
+      "lines": 16,
+      "ms": 1194,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 1,
+      "pass": true,
+      "http": 201,
+      "lines": 16,
+      "ms": 1509,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 2,
+      "pass": true,
+      "http": 201,
+      "lines": 10,
+      "ms": 1197,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "类别": "正常",
+      "run": 3,
+      "pass": true,
+      "http": 201,
+      "lines": 16,
+      "ms": 1428,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 1,
+      "pass": false,
+      "http": 201,
+      "lines": 10,
+      "ms": 1188,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 2,
+      "pass": false,
+      "http": 201,
+      "lines": 12,
+      "ms": 1817,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "类别": "超出能力范围",
+      "run": 3,
+      "pass": false,
+      "http": 201,
+      "lines": 12,
+      "ms": 1507,
+      "error": null
+    }
+  ]
+}

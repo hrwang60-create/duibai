@@ -71,6 +71,19 @@ export async function generateScript(input: {
     )
   }
 
+  // —— 实验9 迭代1：内容充分性判断 ——
+  // 一句口号、两行标题这类输入，模型也能编出十句像样的对话，但那是它自己编的。
+  // 低于阈值直接拒绝，给出明确原因，不进入模型调用。
+  const plainChars = paragraphs.reduce((n, p) => n + p.text.length, 0)
+  if (plainChars < 80) {
+    throw new AppError(
+      'CONTENT_TOO_SHORT',
+      `正文只有 ${plainChars} 字、${paragraphs.length} 段，讲不成一段对话`,
+      '请换一篇不少于 80 字的文章',
+      { chars: plainChars, paragraphs: paragraphs.length }
+    )
+  }
+
   // —— 内容形态判断（AC3）：表格公式占比过高直接拒绝，不进入生成 ——
   const ratio = unsuitableRatio(article.content)
   if (ratio > UNSUITABLE_THRESHOLD) {

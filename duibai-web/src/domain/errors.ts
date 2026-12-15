@@ -15,6 +15,8 @@ export type ErrorCode =
   | 'FILE_TOO_LARGE'
   // —— 生成（表12 第 2 行 + AC3）——
   | 'NOT_SUITABLE_FOR_AUDIO'
+  // —— 实验9 迭代1：内容太短，撑不起一段双人对话 ——
+  | 'CONTENT_TOO_SHORT'
   | 'TONE_NOT_FOUND'
   | 'MODEL_TIMEOUT'
   | 'MODEL_OUTPUT_INVALID'
@@ -36,6 +38,7 @@ const HTTP_STATUS: Record<ErrorCode, number> = {
   ENCODING_UNSUPPORTED: 400,
   FILE_TOO_LARGE: 413,
   NOT_SUITABLE_FOR_AUDIO: 422,
+  CONTENT_TOO_SHORT: 422,
   TONE_NOT_FOUND: 400,
   MODEL_TIMEOUT: 504,
   MODEL_OUTPUT_INVALID: 502,

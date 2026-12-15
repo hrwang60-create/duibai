@@ -71,6 +71,17 @@ export async function generateScript(input: {
     )
   }
 
+  // —— 内容形态判断（AC3）：表格公式占比过高直接拒绝，不进入生成 ——
+  const ratio = unsuitableRatio(article.content)
+  if (ratio > UNSUITABLE_THRESHOLD) {
+    throw new AppError(
+      'NOT_SUITABLE_FOR_AUDIO',
+      `表格、公式或代码占比 ${(ratio * 100).toFixed(0)}%，读出来听不出信息`,
+      '请改用文字摘要形式，或换一篇以叙述性文字为主的文章',
+      { unsuitable_ratio: Number(ratio.toFixed(2)) }
+    )
+  }
+
   // —— 实验9 迭代1：内容充分性判断 ——
   // 一句口号、两行标题这类输入，模型也能编出十句像样的对话，但那是它自己编的。
   // 低于阈值直接拒绝，给出明确原因，不进入模型调用。
@@ -81,17 +92,6 @@ export async function generateScript(input: {
       `正文只有 ${plainChars} 字、${paragraphs.length} 段，讲不成一段对话`,
       '请换一篇不少于 80 字的文章',
       { chars: plainChars, paragraphs: paragraphs.length }
-    )
-  }
-
-  // —— 内容形态判断（AC3）：表格公式占比过高直接拒绝，不进入生成 ——
-  const ratio = unsuitableRatio(article.content)
-  if (ratio > UNSUITABLE_THRESHOLD) {
-    throw new AppError(
-      'NOT_SUITABLE_FOR_AUDIO',
-      `表格、公式或代码占比 ${(ratio * 100).toFixed(0)}%，读出来听不出信息`,
-      '请改用文字摘要形式，或换一篇以叙述性文字为主的文章',
-      { unsuitable_ratio: Number(ratio.toFixed(2)) }
     )
   }
 

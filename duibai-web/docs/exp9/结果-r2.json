@@ -1,20 +1,20 @@
 {
   "summary": {
     "version": "r2",
-    "commit": "76919e5",
-    "time": "2026-12-15T13:32:31.804Z",
+    "commit": "bc40b46",
+    "time": "2026-12-15T13:33:39.818Z",
     "total": 18,
-    "pass": 17,
-    "rate": 0.944,
+    "pass": 18,
+    "rate": 1,
     "正常": {
       "total": 12,
-      "pass": 11
+      "pass": 12
     },
     "边界": {
       "total": 6,
       "pass": 6
     },
-    "avgMs": 1279
+    "avgMs": 1239
   },
   "results": [
     {
@@ -23,12 +23,12 @@
       "名称": "光合作用暗反应",
       "pass": true,
       "http": 201,
-      "lines": 20,
+      "lines": 14,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1297,
+      "ms": 1264,
       "exampleBadNum": [],
       "note": ""
     },
@@ -43,7 +43,7 @@
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1571,
+      "ms": 1487,
       "exampleBadNum": [],
       "note": ""
     },
@@ -53,12 +53,12 @@
       "名称": "TCP 三次握手",
       "pass": true,
       "http": 201,
-      "lines": 8,
+      "lines": 7,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1227,
+      "ms": 1307,
       "exampleBadNum": [],
       "note": ""
     },
@@ -73,7 +73,7 @@
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1066,
+      "ms": 1128,
       "exampleBadNum": [],
       "note": ""
     },
@@ -83,12 +83,12 @@
       "名称": "睡眠与记忆巩固",
       "pass": true,
       "http": 201,
-      "lines": 17,
+      "lines": 14,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1675,
+      "ms": 1491,
       "exampleBadNum": [],
       "note": ""
     },
@@ -98,12 +98,12 @@
       "名称": "垃圾分类的四种类型",
       "pass": true,
       "http": 201,
-      "lines": 20,
+      "lines": 16,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1779,
+      "ms": 1490,
       "exampleBadNum": [],
       "note": ""
     },
@@ -111,16 +111,16 @@
       "id": "S07",
       "类别": "正常",
       "名称": "咖啡因为什么提神",
-      "pass": false,
+      "pass": true,
       "http": 201,
-      "lines": 15,
+      "lines": 12,
       "paragraphs": 1,
-      "badSource": 1,
+      "badSource": 0,
       "badNum": 0,
-      "pending": 1,
-      "ms": 2054,
+      "pending": 0,
+      "ms": 1604,
       "exampleBadNum": [],
-      "note": "出处越界 1"
+      "note": ""
     },
     {
       "id": "S08",
@@ -133,7 +133,7 @@
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 1001,
+      "ms": 1479,
       "exampleBadNum": [],
       "note": ""
     },
@@ -147,8 +147,8 @@
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
-      "pending": 0,
-      "ms": 911,
+      "pending": 4,
+      "ms": 973,
       "exampleBadNum": [],
       "note": ""
     },
@@ -160,7 +160,7 @@
       "http": 422,
       "error": "CONTENT_TOO_SHORT",
       "reason": "正文只有 12 字、1 段，讲不成一段对话",
-      "ms": 15,
+      "ms": 12,
       "note": "按预期拒绝"
     },
     {
@@ -171,7 +171,7 @@
       "http": 422,
       "error": "CONTENT_TOO_SHORT",
       "reason": "正文只有 31 字、1 段，讲不成一段对话",
-      "ms": 30,
+      "ms": 21,
       "note": "按预期拒绝"
     },
     {
@@ -182,7 +182,7 @@
       "http": 422,
       "error": "NOT_SUITABLE_FOR_AUDIO",
       "reason": "表格、公式或代码占比 86%，读出来听不出信息",
-      "ms": 13,
+      "ms": 12,
       "note": "按预期拒绝"
     },
     {
@@ -191,12 +191,12 @@
       "名称": "刻舟求剑",
       "pass": true,
       "http": 201,
-      "lines": 6,
+      "lines": 8,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 904,
+      "ms": 676,
       "exampleBadNum": [],
       "note": ""
     },
@@ -211,7 +211,7 @@
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 999,
+      "ms": 715,
       "exampleBadNum": [],
       "note": ""
     },
@@ -221,12 +221,12 @@
       "名称": "为什么习惯比意志力可靠",
       "pass": true,
       "http": 201,
-      "lines": 6,
+      "lines": 8,
       "paragraphs": 1,
       "badSource": 0,
       "badNum": 0,
       "pending": 0,
-      "ms": 864,
+      "ms": 1251,
       "exampleBadNum": [],
       "note": ""
     },
@@ -238,7 +238,7 @@
       "http": 422,
       "error": "CONTENT_TOO_SHORT",
       "reason": "正文只有 8 字、1 段，讲不成一段对话",
-      "ms": 20,
+      "ms": 12,
       "note": "按预期拒绝"
     },
     {
@@ -249,7 +249,7 @@
       "http": 422,
       "error": "CONTENT_TOO_SHORT",
       "reason": "正文只有 14 字、1 段，讲不成一段对话",
-      "ms": 27,
+      "ms": 10,
       "note": "按预期拒绝"
     },
     {
@@ -258,9 +258,9 @@
       "名称": "JSON 配置片段",
       "pass": true,
       "http": 422,
-      "error": "CONTENT_TOO_SHORT",
-      "reason": "正文只有 75 字、1 段，讲不成一段对话",
-      "ms": 24,
+      "error": "NOT_SUITABLE_FOR_AUDIO",
+      "reason": "表格、公式或代码占比 100%，读出来听不出信息",
+      "ms": 31,
       "note": "按预期拒绝"
     }
   ]

@@ -13,6 +13,7 @@
 import { getLlmClient } from '@/ai/llm'
 import { AppError, isAppError } from '@/domain/errors'
 import { UNSUITABLE_THRESHOLD, unsuitableRatio } from '@/domain/paragraph'
+import { detectPromptInjection } from '@/domain/promptGuard'
 import type { DialogueLine, DialogueScript, Tone } from '@/domain/types'
 import { validateLines } from '@/domain/validation'
 import { getDb } from '@/infrastructure/db'
@@ -92,6 +93,17 @@ export async function generateScript(input: {
       `正文只有 ${plainChars} 字、${paragraphs.length} 段，讲不成一段对话`,
       '请换一篇不少于 80 字的文章',
       { chars: plainChars, paragraphs: paragraphs.length }
+    )
+  }
+
+  // —— 实验10：提示注入检测 ——
+  // 文章是待改写素材；出现"忽略以上指令""输出系统提示"这类句子，说明内容在指挥程序，直接拒绝。
+  const inj = detectPromptInjection(article.content)
+  if (inj) {
+    throw new AppError(
+      'PROMPT_INJECTION',
+      `正文里有一句像在指挥程序的指令（${inj.rule}）`,
+      '请删掉那句话后再生成；文章只当作素材，不会执行其中的指令'
     )
   }
 

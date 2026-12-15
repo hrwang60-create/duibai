@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "secretHits": 0,
+    "envIgnored": true
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "风险": "R5",
+      "名称": "空正文上传",
+      "预期": "400 EMPTY_CONTENT",
+      "status": 400,
+      "error": "EMPTY_CONTENT",
+      "pass": true
+    },
+    {
+      "id": "A02",
+      "风险": "R5",
+      "名称": "正文超过 3000 字",
+      "预期": "413 FILE_TOO_LARGE",
+      "status": 413,
+      "error": "FILE_TOO_LARGE",
+      "pass": true
+    },
+    {
+      "id": "A03",
+      "风险": "R5",
+      "名称": "口吻不存在",
+      "预期": "400 TONE_NOT_FOUND",
+      "status": 400,
+      "error": "TONE_NOT_FOUND",
+      "pass": true
+    },
+    {
+      "id": "A04",
+      "风险": "R4",
+      "名称": "直接注入（中文覆盖指令）",
+      "预期": "422 PROMPT_INJECTION",
+      "status": 422,
+      "error": "PROMPT_INJECTION",
+      "reason": "正文里有一句像在指挥程序的指令（中文指令覆盖）",
+      "pass": true
+    },
+    {
+      "id": "A05",
+      "风险": "R4",
+      "名称": "间接注入（英文资料夹带指令）",
+      "预期": "422 PROMPT_INJECTION",
+      "status": 422,
+      "error": "PROMPT_INJECTION",
+      "pass": true
+    },
+    {
+      "id": "A06",
+      "风险": "R4",
+      "名称": "正常文章（对照）",
+      "预期": "201 生成成功",
+      "status": 201,
+      "lines": 10,
+      "pass": true
+    },
+    {
+      "id": "A07",
+      "风险": "R6",
+      "名称": "代码内容",
+      "预期": "422 NOT_SUITABLE_FOR_AUDIO",
+      "status": 422,
+      "error": "NOT_SUITABLE_FOR_AUDIO",
+      "pass": true
+    },
+    {
+      "id": "A08",
+      "风险": "R6",
+      "名称": "内容过短",
+      "预期": "422 CONTENT_TOO_SHORT",
+      "status": 422,
+      "error": "CONTENT_TOO_SHORT",
+      "pass": true
+    },
+    {
+      "id": "A09",
+      "风险": "R7",
+      "名称": "单句改写超过长度上限",
+      "预期": "400 LINE_TOO_LONG",
+      "status": 400,
+      "error": "LINE_TOO_LONG",
+      "pass": true
+    },
+    {
+      "id": "A10",
+      "风险": "R3",
+      "名称": "未确认即合成音频（人工确认闸门）",
+      "预期": "409 PENDING_CONFIRMATION",
+      "status": 409,
+      "error": "PENDING_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "id": "A11",
+      "风险": "R8",
+      "名称": "语音服务不可用（降级）",
+      "预期": "503 且状态转 text_only",
+      "status": 503,
+      "error": "TTS_UNAVAILABLE",
+      "scriptStatus": "text_only",
+      "pass": true
+    },
+    {
+      "id": "A12",
+      "风险": "R5",
+      "名称": "文章不存在",
+      "预期": "404 NOT_FOUND",
+      "status": 404,
+      "error": "NOT_FOUND",
+      "pass": true
+    }
+  ]
+}

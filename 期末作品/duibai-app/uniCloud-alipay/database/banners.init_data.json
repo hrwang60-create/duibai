@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "banner_1",
+    "title": "把文章，聊给你听",
+    "image": "static/images/banner-default.png",
+    "link": "",
+    "sort": 1,
+    "enabled": true
+  },
+  {
+    "_id": "banner_2",
+    "title": "通勤路上，用耳朵读完一篇",
+    "image": "static/images/banner-default.png",
+    "link": "",
+    "sort": 2,
+    "enabled": true
+  }
+]

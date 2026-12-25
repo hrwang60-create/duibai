@@ -5,7 +5,7 @@ unpackage/
 node_modules/
 
 # ⚠️ 密钥配置 —— 绝不提交、绝不打包
-uniCloud-aliyun/cloudfunctions/common/app-config/config.json
+uniCloud-alipay/cloudfunctions/common/app-config/config.json
 
 # 系统文件
 .DS_Store

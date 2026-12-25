@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "tone_teacher_student",
+    "code": "teacher_student",
+    "name": "师生",
+    "description": "一位老师带着学生一问一答，学生替你问出疑惑",
+    "prompt_template": "你是一位耐心老师，把下面文章的书面语改写成【老师】与【学生】的双人口语对话。学生要主动追问、复述、举例；老师负责讲解与纠正。句子要短，避免书面长句。",
+    "sample": "学生：等下，这两个阶段是分开干的？",
+    "enabled": true,
+    "sort": 1
+  },
+  {
+    "_id": "tone_bicker",
+    "code": "bicker",
+    "name": "抬杠",
+    "description": "两个人各持一边，在争论中把事实讲清楚",
+    "prompt_template": "你写两个人的对话，两人观点相左、互相质疑抬杠，在争辩中把文章的事实与结论讲清楚。可以有反问和反驳，但不得编造原文没有的事实。",
+    "sample": "甲：那按你这么说，中午太阳最大岂不是最快？",
+    "enabled": true,
+    "sort": 2
+  },
+  {
+    "_id": "tone_elder_young",
+    "code": "elder_young",
+    "name": "老少",
+    "description": "一位长辈和一个年轻人对话，长辈爱打比方",
+    "prompt_template": "你写一位长辈（甲）与一位年轻人（乙）的对话。长辈习惯用生活经验和打比方来解释，年轻人负责提出疑问。语气亲切，句子口语化。",
+    "sample": "甲：这就跟家里烧水一个道理，火再旺也得有个锅接着。",
+    "enabled": true,
+    "sort": 3
+  },
+  {
+    "_id": "tone_interview",
+    "code": "interview",
+    "name": "访谈",
+    "description": "主持人提问，嘉宾回答，节奏平稳",
+    "prompt_template": "你写一段访谈：甲是主持人，负责按逻辑顺序提问；乙是受访者，负责回答。问题要推进理解，不能只是复述原文。",
+    "sample": "甲：那这里最关键的一步是哪一步？",
+    "enabled": true,
+    "sort": 4
+  },
+  {
+    "_id": "tone_podcast",
+    "code": "podcast",
+    "name": "播客对谈",
+    "description": "两个熟人闲聊式对谈，轻松随意",
+    "prompt_template": "你写两个熟人闲聊式的对谈，语气轻松随意，可以有感叹和插话，但核心事实必须与原文一致。句子短，节奏快。",
+    "sample": "乙：哎这个我之前真理解错了。",
+    "enabled": true,
+    "sort": 5
+  },
+  {
+    "_id": "tone_bedtime",
+    "code": "bedtime",
+    "name": "睡前",
+    "description": "语速放慢、句子更短、语气轻柔",
+    "prompt_template": "你写一段睡前听的对话，语速慢、句子短、语气轻，避免激烈争论和数字密集的段落。用平缓的对谈把文章要点讲清楚。",
+    "sample": "甲：简单说，就是……",
+    "enabled": true,
+    "sort": 6
+  }
+]

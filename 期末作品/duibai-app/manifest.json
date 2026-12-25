@@ -52,7 +52,7 @@
   },
   "vueVersion": "3",
   "uniCloud": {
-    "provider": "aliyun",
-    "spaceId": "mp-3ca9b9fc-c332-44f5-ab89-c2acb84e9b8d"
+    "provider": "alipay",
+    "spaceId": "env-00jy77sdtxv5"
   }
 }
